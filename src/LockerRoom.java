@@ -1,9 +1,8 @@
-/** All lockers of the gym. */
 public class LockerRoom {
     private static final int MAX_CAPACITY = 1000;
 
     private final Locker[] lockers;
-    private int count; // how many lockers are already added
+    private int count;
 
     public LockerRoom(int capacity) {
         if (capacity < 1 || capacity > MAX_CAPACITY) {
@@ -20,12 +19,11 @@ public class LockerRoom {
         count++;
     }
 
-    /** Gives the student the best locker and returns this locker. */
     public Locker put(Student student) {
         if (student == null) {
             throw new IllegalArgumentException("there is no student");
         }
-        if (findByOwner(student.getName()) != null) { // rule 3
+        if (findByOwner(student.getName()) != null) {
             throw new IllegalStateException(student.getName() + " already has a locker");
         }
         Locker best = findBestLocker(student);
@@ -36,7 +34,6 @@ public class LockerRoom {
         return best;
     }
 
-    /** Makes the student's locker free and returns this locker. */
     public Locker take(String name) {
         Locker locker = getLockerOf(name);
         locker.take();
@@ -51,8 +48,6 @@ public class LockerRoom {
         return locker;
     }
 
-    // Rule 2: the smallest free locker that fits the bag.
-    // "<" and not "<=": if the sizes are equal, the first one (smaller number) stays.
     private Locker findBestLocker(Student student) {
         Locker best = null;
         for (int i = 0; i < count; i++) {

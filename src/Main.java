@@ -1,6 +1,5 @@
 import java.util.Scanner;
 
-/** Reads the data from the console and prints the results. The rules are in the other classes. */
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -24,7 +23,6 @@ public class Main {
         }
     }
 
-    // Returns null when there is no more input
     private static String readLine(Scanner scanner) {
         return scanner.hasNextLine() ? scanner.nextLine() : null;
     }

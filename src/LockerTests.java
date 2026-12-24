@@ -1,4 +1,3 @@
-/** Task 5: run this class to check the program. Every test starts with new lockers. */
 public class LockerTests {
     private static final String SIZES = "10 20 20 30 50 80";
 
@@ -38,7 +37,6 @@ public class LockerTests {
         System.out.println("Passed: " + passed + " of " + number);
     }
 
-    /** Runs the commands (divided by ";") and compares the last answer with the expected one. */
     private void check(String sizes, String commands, String expected) {
         CommandProcessor processor = new CommandProcessor();
         processor.createLockers(String.valueOf(sizes.split(" ").length), sizes);

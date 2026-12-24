@@ -1,8 +1,7 @@
-/** A student with one bag. */
 public class Student {
     private final String name;
     private int bagSize;
-    private boolean bagStored; // true while the bag is in a locker
+    private boolean bagStored;
 
     public Student(String name, int bagSize) {
         if (name == null || name.isBlank()) {
@@ -22,7 +21,6 @@ public class Student {
         bagSize = size;
     }
 
-    // No "public" or "private": only classes of this program can call it (Locker does)
     void setBagStored(boolean stored) {
         bagStored = stored;
     }

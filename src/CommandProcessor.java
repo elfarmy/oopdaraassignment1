@@ -1,15 +1,13 @@
-/** Turns text commands into calls of LockerRoom methods and returns the text to print. */
 public class CommandProcessor {
     private static final String HELP = "Commands: put <name> <size>, take <name>, where <name>, "
             + "status, report, day <barcode>, help, exit";
 
-    private LockerRoom room; // null until the lockers are created
+    private LockerRoom room;
 
     public boolean isReady() {
         return room != null;
     }
 
-    /** Creates the lockers, for example from "3" and "10 20 30" (Task 1). */
     public String createLockers(String countText, String sizesText) {
         try {
             int capacity = parseNumber(countText.trim());
@@ -21,14 +19,13 @@ public class CommandProcessor {
             for (String size : sizes) {
                 newRoom.addLocker(parseNumber(size));
             }
-            room = newRoom; // only if all the sizes are correct
+            room = newRoom;
             return room.getStatus();
         } catch (IllegalArgumentException | IllegalStateException e) {
             return "Error: " + e.getMessage();
         }
     }
 
-    /** Runs one command. A wrong command gives a text that starts with "Error:". */
     public String execute(String line) {
         try {
             return run(splitWords(line));
@@ -70,12 +67,10 @@ public class CommandProcessor {
         }
     }
 
-    /** Task 4: each digit d of the barcode gives a bag of (d + 1) * 5 liters. */
     private String runDay(String barcode) {
         if (!barcode.matches("[0-9]{6}")) {
             throw new IllegalArgumentException("a barcode must have 6 digits");
         }
-        // A separate processor with empty lockers, so the current lockers do not change
         CommandProcessor day = new CommandProcessor();
         day.createLockers("6", "10 20 20 30 50 80");
 

@@ -1,11 +1,10 @@
-/** One locker. It is free when it has no owner. */
 public class Locker {
     private static final int MIN_SIZE = 1;
     private static final int MAX_SIZE = 100;
 
     private final int number;
     private final int size;
-    private Student owner; // null = the locker is free
+    private Student owner;
 
     public Locker(int number, int size) {
         if (number < 1) {
@@ -18,7 +17,6 @@ public class Locker {
         this.size = size;
     }
 
-    // Rule 1: lockers and bags have the same size range
     public static boolean isValidSize(int size) {
         return size >= MIN_SIZE && size <= MAX_SIZE;
     }
@@ -38,7 +36,7 @@ public class Locker {
         if (!isFree()) {
             throw new IllegalStateException("locker " + number + " is occupied");
         }
-        if (student.isBagStored()) { // rule 3
+        if (student.isBagStored()) {
             throw new IllegalStateException(student.getName() + " already has a locker");
         }
         if (!fits(student)) {
@@ -48,7 +46,6 @@ public class Locker {
         student.setBagStored(true);
     }
 
-    /** Makes the locker free and returns the student who used it. */
     public Student take() {
         if (isFree()) {
             throw new IllegalStateException("locker " + number + " is empty");
@@ -59,7 +56,6 @@ public class Locker {
         return student;
     }
 
-    /** Liters that are not used. A free locker is completely empty. */
     public int getEmptySpace() {
         if (isFree()) {
             return size;
